@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Chart — Growth Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --text-primary: #1C1C1E;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+    --lavender: #EDE9FE;
+    --lavender-dark: #C4B5FD;
+    --blue: #E0F2FE;
+    --blue-dark: #7DD3FC;
+    --peach: #FFE4E6;
+    --peach-dark: #FCA5A5;
+    --mint: #DCFCE7;
+    --mint-dark: #6EE7B7;
+    --yellow: #FEF9C3;
+    --yellow-dark: #FDE047;
+    --border: rgba(0,0,0,0.07);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.09);
+    --shadow-lg: 0 20px 48px rgba(0,0,0,0.12);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,248,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1rem; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+
+  /* FADE-IN */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-delay-1 { transition-delay: 0.1s; }
+  .fade-in-delay-2 { transition-delay: 0.2s; }
+  .fade-in-delay-3 { transition-delay: 0.3s; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #EDE9FE 0%, #E0F2FE 40%, #FAFAF8 100%);
+    text-align: center;
+    padding-top: 56px;
+  }
+  .hero-inner { max-width: 720px; }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 0.75rem; font-weight: 500; color: var(--text-secondary);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-pill span { width: 7px; height: 7px; border-radius: 50%; background: var(--mint-dark); display: inline-block; }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+  }
+  .hero-title em { font-style: italic; color: #7C3AED; }
+  .hero-subtitle {
+    font-size: 1.15rem; color: var(--text-secondary);
+    font-weight: 400; margin-bottom: 8px;
+  }
+  .hero-tagline { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 40px; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--text-primary); color: white;
+    padding: 12px 26px; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 600; letter-spacing: -0.02em;
+    margin-bottom: 40px; line-height: 1.2;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .card-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .card-value { font-family: 'Fraunces', serif; font-size: 2.2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .card-desc { font-size: 0.85rem; color: var(--text-secondary); }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  /* CONTEXT CARDS */
+  .ctx-card { border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+  .ctx-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+  /* PROBLEM BOX */
+  .problem-box {
+    background: var(--peach);
+    border: 1px solid var(--peach-dark);
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+  }
+  .problem-box p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.5;
+    color: #7F1D1D;
+    font-style: italic;
+  }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--blue) 100%);
+    border: 1px solid var(--lavender-dark);
+    border-radius: var(--radius);
+    padding: 56px 40px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .insight-box::before {
+    content: '"';
+    position: absolute; top: -20px; left: 20px;
+    font-family: 'Fraunces', serif; font-size: 14rem;
+    color: rgba(139,92,246,0.07); line-height: 1;
+    pointer-events: none;
+  }
+  .insight-box p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600; line-height: 1.35;
+    color: #3B0764;
+    position: relative; z-index: 1;
+  }
+
+  /* ICP CARDS */
+  .icp-card { background: var(--mint); border: 1px solid var(--mint-dark); border-radius: var(--radius); padding: 28px; }
+  .icp-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+  .icp-item { background: rgba(255,255,255,0.6); border-radius: var(--radius-sm); padding: 16px; }
+  .icp-item-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #065F46; margin-bottom: 6px; }
+  .icp-item-value { font-size: 0.9rem; color: #1F2937; line-height: 1.5; }
+
+  /* TOGGLE */
+  .toggle-wrapper { display: flex; justify-content: center; margin-bottom: 32px; }
+  .toggle-container {
+    background: white; border: 1px solid var(--border);
+    border-radius: 100px; padding: 4px;
+    display: flex; box-shadow: var(--shadow-sm);
+  }
+  .toggle-btn {
+    padding: 8px 24px; border-radius: 100px; border: none;
+    background: transparent; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 500; color: var(--text-secondary);
+    transition: all 0.22s ease;
+  }
+  .toggle-btn.active { background: var(--text-primary); color: white; box-shadow: var(--shadow-sm); }
+  .toggle-panel { display: none; }
+  .toggle-panel.active { display: grid; }
+  .compare-card { border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); }
+  .compare-card h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 16px; }
+  .compare-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .compare-list li { display: flex; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); align-items: flex-start; }
+  .compare-list li::before { content: '→'; color: var(--text-muted); flex-shrink: 0; }
+
+  /* OFFER TIMELINE */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 2px; background: var(--lavender-dark); border-radius: 2px; }
+  .timeline-step { position: relative; margin-bottom: 28px; }
+  .timeline-dot { position: absolute; left: -26px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--lavender-dark); border: 2px solid white; box-shadow: var(--shadow-sm); }
+  .timeline-content { background: white; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px 20px; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; }
+  .timeline-content:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+  .timeline-content h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .timeline-content p { font-size: 0.85rem; color: var(--text-secondary); }
+
+  /* FUNNEL */
+  .funnel-flow { display: flex; flex-direction: column; gap: 0; }
+  .funnel-step {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 4px;
+    cursor: pointer;
+  }
+  .funnel-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 22px;
+    transition: background 0.15s;
+  }
+  .funnel-header:hover { background: var(--bg); }
+  .funnel-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }
+  .funnel-title { font-weight: 600; font-size: 0.95rem; flex: 1; }
+  .funnel-arrow { color: var(--text-muted); font-size: 0.8rem; transition: transform 0.2s; }
+  .funnel-step.open .funnel-arrow { transform: rotate(180deg); }
+  .funnel-body { display: none; padding: 0 22px 20px 68px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+  .funnel-step.open .funnel-body { display: block; }
+
+  /* AD CARDS */
+  .ad-card { border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); }
+  .ad-card .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 14px; }
+  .ad-card h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; line-height: 1.3; }
+  .ad-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* EXPERIMENTS TABLE */
+  .exp-grid { display: flex; flex-direction: column; gap: 8px; }
+  .exp-row { display: grid; grid-template-columns: 2fr 2fr 1.5fr; gap: 0; background: white; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+  .exp-row:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .exp-row.header { background: var(--bg); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .exp-cell { padding: 16px 20px; font-size: 0.87rem; border-right: 1px solid var(--border); color: var(--text-secondary); }
+  .exp-cell:last-child { border-right: none; }
+  .exp-row.header .exp-cell { color: var(--text-muted); }
+
+  /* 30-DAY PLAN */
+  .week-block { border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); margin-bottom: 16px; }
+  .week-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .week-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; }
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .task-list li { display: flex; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); align-items: flex-start; }
+  .task-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+
+  /* METRICS */
+  .metric-card { border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+  .metric-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .metric-number { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
+  .metric-label { font-size: 0.82rem; color: var(--text-secondary); font-weight: 500; }
+
+  /* FINAL CTA */
+  #final {
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--peach) 50%, var(--blue) 100%);
+    text-align: center; padding: 120px 24px;
+  }
+  .final-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+  }
+  .final-title em { font-style: italic; color: #7C3AED; }
+  .final-sub { font-size: 1rem; color: var(--text-secondary); }
+
+  /* ACCORDION */
+  .accordion { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: white; }
+  .accordion-item { border-bottom: 1px solid var(--border); }
+  .accordion-item:last-child { border-bottom: none; }
+  .accordion-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; cursor: pointer;
+    font-weight: 600; font-size: 0.95rem;
+    transition: background 0.15s;
+  }
+  .accordion-header:hover { background: var(--bg); }
+  .accordion-icon { transition: transform 0.22s; color: var(--text-muted); }
+  .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+  .accordion-body { display: none; padding: 0 24px 20px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+  .accordion-item.open .accordion-body { display: block; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 0 24px; }
+
+  /* OFFLINE */
+  .offline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .offline-problem { background: var(--peach); border: 1px solid var(--peach-dark); border-radius: var(--radius); padding: 28px; }
+  .offline-solution { background: var(--mint); border: 1px solid var(--mint-dark); border-radius: var(--radius); padding: 28px; }
+  .offline-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .offline-problem .offline-label { color: #9F1239; }
+  .offline-solution .offline-label { color: #065F46; }
+  .offline-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .offline-list li { font-size: 0.88rem; color: var(--text-secondary); display: flex; gap: 10px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .grid-2, .icp-row, .offline-grid { grid-template-columns: 1fr; }
+    .exp-row, .exp-row.header { grid-template-columns: 1fr; }
+    .exp-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .nav-links { display: none; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Creator Chart</div>
+  <ul class="nav-links">
+    <li><a href="#context">Context</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#funnel">Funnel</a></li>
+    <li><a href="#plan">30-Day Plan</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner fade-in">
+    <div class="hero-pill"><span></span> Growth Strategy 2026</div>
+    <h1 class="hero-title">Creator Chart<br><em>Growth Strategy</em></h1>
+    <p class="hero-subtitle">Fixing conversion, not just acquisition</p>
+    <p class="hero-tagline">Execution-first strategy for scaling online + offline events</p>
+    <a href="#context" class="hero-cta">Explore Strategy ↓</a>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section id="context">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">01 — Context</div>
+      <h2 class="section-title">Where we are today</h2>
+    </div>
+    <div class="grid-3">
+      <div class="ctx-card fade-in fade-in-delay-1" style="background: var(--blue);">
+        <div class="card-label">Reach</div>
+        <div class="card-value" style="color: #0369A1;">High</div>
+        <div class="card-desc">Content reaches the right people — awareness is not the bottleneck. Organic reach is consistent.</div>
+      </div>
+      <div class="ctx-card fade-in fade-in-delay-2" style="background: var(--yellow);">
+        <div class="card-label">Clicks → Conversions</div>
+        <div class="card-value" style="color: #92400E;">Low</div>
+        <div class="card-desc">Users click but don't register. The gap between interest and commitment is large and unaddressed.</div>
+      </div>
+      <div class="ctx-card fade-in fade-in-delay-3" style="background: var(--peach);">
+        <div class="card-label">Ad Spend ROI</div>
+        <div class="card-value" style="color: #9F1239;">Weak</div>
+        <div class="card-desc">Spend goes toward driving traffic to a funnel that doesn't convert. CAC is high; LTV is unclear.</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 16px;">
+      <div class="ctx-card fade-in fade-in-delay-1" style="background: var(--lavender);">
+        <div class="card-label">Online Events</div>
+        <div class="card-value" style="color: #4C1D95; font-size: 1.6rem;">Webinar Format</div>
+        <div class="card-desc">Passive consumption. Attendees watch, don't act. No urgency, no visible outcome during the session.</div>
+      </div>
+      <div class="ctx-card fade-in fade-in-delay-2" style="background: var(--mint);">
+        <div class="card-label">Offline Events</div>
+        <div class="card-value" style="color: #065F46; font-size: 1.6rem;">High NPS, Low Volume</div>
+        <div class="card-desc">People who attend love the experience. The problem is discovery and registration friction — not quality.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE PROBLEM -->
+<section id="problem" style="padding: 40px 0 80px;">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">02 — Core Problem</div>
+    </div>
+    <div class="problem-box fade-in fade-in-delay-1">
+      <p>"Creator Chart does not have an awareness problem — it has a <strong>conversion problem</strong> driven by low trust, vague outcomes, and weak urgency."</p>
+    </div>
+
+    <div class="grid-3" style="margin-top: 16px;">
+      <div class="card fade-in fade-in-delay-1">
+        <div class="card-label">Problem #1</div>
+        <h4 style="font-weight: 600; margin-bottom: 8px;">Low Trust</h4>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">Visitors haven't seen proof. No social proof, testimonials, or before/after stories at the right moment in the funnel.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-2">
+        <div class="card-label">Problem #2</div>
+        <h4 style="font-weight: 600; margin-bottom: 8px;">Vague Outcomes</h4>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">Messaging promises learning, not results. "Learn LinkedIn" doesn't create urgency. "Post your first viral content" does.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-3">
+        <div class="card-label">Problem #3</div>
+        <h4 style="font-weight: 600; margin-bottom: 8px;">Weak Urgency</h4>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">No scarcity signals, no deadline pressure, no consequence of not joining. The user can always "do it later."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE INSIGHT -->
+<section id="insight" style="padding: 40px 0 80px;">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">03 — Core Insight</div>
+    </div>
+    <div class="insight-box fade-in fade-in-delay-1">
+      <p>"Users don't pay for learning.<br>They pay for <em style="color: #6D28D9;">momentum</em> and visible progress."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ICP -->
+<section id="icp">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">04 — Ideal Customer Profile</div>
+      <h2 class="section-title">The Stuck Professional</h2>
+    </div>
+    <div class="icp-card fade-in fade-in-delay-1">
+      <p style="font-size: 0.88rem; color: #065F46; font-weight: 500; margin-bottom: 6px;">Primary Persona</p>
+      <h3 style="font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 600; color: #1F2937; margin-bottom: 4px;">The Stuck Professional</h3>
+      <p style="font-size: 0.88rem; color: var(--text-secondary);">25–40 years old · Working professional · Wants to build a personal brand but hasn't started</p>
+      <div class="icp-row">
+        <div class="icp-item">
+          <div class="icp-item-label">Behavior</div>
+          <div class="icp-item-value">Consumes creator content, follows influencers, saves "how to" posts but never executes. Passive learner in active disguise.</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Pain</div>
+          <div class="icp-item-value">Feels behind. Watches peers grow on LinkedIn. Has drafts they never publish. "I'll start next week" for 6+ months.</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Trigger</div>
+          <div class="icp-item-value">A peer gets an opportunity from LinkedIn. A manager praises someone's online presence. A job transition forces personal brand urgency.</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-item-label">Goal</div>
+          <div class="icp-item-value">Post confidently. Grow a small, relevant audience. Be seen as credible in their niche — without becoming a "content creator."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">05 — Strategy Overview</div>
+      <h2 class="section-title">Shift from webinar →<br>execution-driven workshop</h2>
+    </div>
+
+    <div class="toggle-wrapper fade-in">
+      <div class="toggle-container">
+        <button class="toggle-btn active" onclick="togglePanel('webinar')">Webinar</button>
+        <button class="toggle-btn" onclick="togglePanel('workshop')">Workshop</button>
+      </div>
+    </div>
+
+    <div id="panel-webinar" class="toggle-panel active grid-2 fade-in">
+      <div class="compare-card" style="background: var(--peach); border-color: var(--peach-dark);">
+        <h3 style="color: #9F1239;">❌ Webinar Approach</h3>
+        <ul class="compare-list">
+          <li>Presenter talks, audience watches passively</li>
+          <li>Knowledge-focused: "Here's how LinkedIn works"</li>
+          <li>No real output produced during the session</li>
+          <li>Low accountability — anyone can drop off</li>
+          <li>Easy to postpone registration</li>
+          <li>Forgettable experience, low word-of-mouth</li>
+          <li>Low perceived value, harder to price above ₹499</li>
+        </ul>
+      </div>
+      <div class="compare-card" style="background: var(--bg);">
+        <h3 style="color: var(--text-muted);">Why it doesn't work</h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;">The webinar format is optimized for broadcast, not transformation. Attendees leave with notes but not action. Without a tangible output, there's no momentum — and no reason to come back or tell others.</p>
+      </div>
+    </div>
+
+    <div id="panel-workshop" class="toggle-panel grid-2 fade-in">
+      <div class="compare-card" style="background: var(--mint); border-color: var(--mint-dark);">
+        <h3 style="color: #065F46;">✅ Workshop Approach</h3>
+        <ul class="compare-list">
+          <li>Participants produce a real output (2 LinkedIn posts)</li>
+          <li>Outcome-focused: "You'll leave with published content"</li>
+          <li>Live accountability through group check-ins</li>
+          <li>Natural urgency — it happens in 2 hours, live</li>
+          <li>High perceived value, easier to price at ₹999–₹1499</li>
+          <li>Creates shareable moments and social proof</li>
+          <li>Fuels word-of-mouth: "I actually posted my first post"</li>
+        </ul>
+      </div>
+      <div class="compare-card" style="background: var(--bg);">
+        <h3 style="color: var(--text-muted);">Why it works</h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;">Execution-first formats respect the user's real barrier: starting. When someone finishes a 2-hour session with a published post, they've crossed the psychological threshold. They become evangelists, not just participants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer" style="padding: 40px 0 80px;">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">06 — Offer Redesign</div>
+      <h2 class="section-title">The Hero Offer</h2>
+    </div>
+
+    <div class="card fade-in fade-in-delay-1" style="background: linear-gradient(135deg, var(--lavender), var(--blue)); border-color: var(--lavender-dark); text-align: center; padding: 40px; margin-bottom: 32px;">
+      <div style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4C1D95; margin-bottom: 12px;">Hero Offer</div>
+      <h3 style="font-family: 'Fraunces', serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: #1C1C1E; line-height: 1.3; margin-bottom: 12px;">"Build Your First 2 LinkedIn Posts<br>in 2 Hours — Live"</h3>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">A 120-minute live execution workshop. You write. You publish. You leave with proof.</p>
+    </div>
+
+    <div class="timeline fade-in fade-in-delay-2">
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>0:00 — Welcome + Context Setting (10 min)</h4>
+          <p>Why most people never start. What changes today. Set expectations and outcomes.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>0:10 — Find Your First Topic (20 min)</h4>
+          <p>Live exercise: Extract 3 post ideas from your last 30 days. Pick one. Commit.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>0:30 — Write Post #1 Together (35 min)</h4>
+          <p>Framework walkthrough + live writing. Peer review in breakout pairs.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>1:05 — Publish Post #1 (10 min)</h4>
+          <p>Everyone publishes. Screenshots in chat. Accountability locked in.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>1:15 — Write Post #2 (30 min)</h4>
+          <p>Speed round with a different framework. Apply feedback from Post #1.</p>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot" style="background: var(--mint-dark);"></div>
+        <div class="timeline-content" style="border-color: var(--mint-dark); background: var(--mint);">
+          <h4 style="color: #065F46;">1:45 — Wrap + What's Next (15 min)</h4>
+          <p style="color: #065F46;">7-day content sprint intro. Community invite. Next session teaser.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-in fade-in-delay-3" style="background: var(--yellow); border-color: var(--yellow-dark); margin-top: 24px; display: flex; align-items: flex-start; gap: 20px;">
+      <div style="font-size: 2rem; flex-shrink: 0;">💬</div>
+      <div>
+        <div class="card-label" style="color: #92400E;">Secondary Offer</div>
+        <h4 style="font-weight: 600; margin-bottom: 6px;">WhatsApp 7-Day Content Sprint</h4>
+        <p style="font-size: 0.87rem; color: var(--text-secondary);">Post-workshop accountability group. Daily prompts, peer reactions, streaks. Designed to convert one-time attendees into habitual creators.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNNEL -->
+<section id="funnel">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">07 — Conversion Funnel</div>
+      <h2 class="section-title">From content to revenue</h2>
+    </div>
+
+    <div class="funnel-flow fade-in fade-in-delay-1">
+      <div class="funnel-step open" onclick="toggleFunnel(this)">
+        <div class="funnel-header">
+          <div class="funnel-num" style="background: var(--blue); color: #0369A1;">1</div>
+          <div class="funnel-title">Content (Organic Reach)</div>
+          <span class="funnel-arrow">▼</span>
+        </div>
+        <div class="funnel-body">LinkedIn posts, carousels, short videos. Each piece answers one specific question the ICP has. Hook = the stuck professional's inner monologue. Goal: 3–5 posts/week at minimum. Repurpose across Twitter/X and Instagram Reels.</div>
+      </div>
+
+      <div class="funnel-step" onclick="toggleFunnel(this)">
+        <div class="funnel-header">
+          <div class="funnel-num" style="background: var(--lavender); color: #4C1D95;">2</div>
+          <div class="funnel-title">Lead Magnet (Email Capture)</div>
+          <span class="funnel-arrow">▼</span>
+        </div>
+        <div class="funnel-body">A free, high-value resource that delivers immediate utility. Examples: "30 LinkedIn Post Ideas for Working Professionals" or "The 5-Minute LinkedIn Profile Audit." Capture emails via a clean landing page. Goal: 40%+ opt-in rate from warm traffic.</div>
+      </div>
+
+      <div class="funnel-step" onclick="toggleFunnel(this)">
+        <div class="funnel-header">
+          <div class="funnel-num" style="background: var(--mint); color: #065F46;">3</div>
+          <div class="funnel-title">Nurture (Email + WhatsApp)</div>
+          <span class="funnel-arrow">▼</span>
+        </div>
+        <div class="funnel-body">3–5 email sequence that demonstrates expertise, builds trust, and introduces the workshop. Subject lines focused on pain ("Still waiting to post?"), not features. WhatsApp broadcast as a secondary channel for warm leads. 1 pitch email at the end of the sequence.</div>
+      </div>
+
+      <div class="funnel-step" onclick="toggleFunnel(this)">
+        <div class="funnel-header">
+          <div class="funnel-num" style="background: var(--yellow); color: #92400E;">4</div>
+          <div class="funnel-title">Conversion (Workshop Registration)</div>
+          <span class="funnel-arrow">▼</span>
+        </div>
+        <div class="funnel-body">Landing page built around the outcome, not the curriculum. Above-the-fold: "Leave with 2 published LinkedIn posts." Social proof: testimonials from past attendees. Clear pricing with a limited seat signal. Friction-free registration (Razorpay / Instamojo / direct UPI).</div>
+      </div>
+
+      <div class="funnel-step" onclick="toggleFunnel(this)">
+        <div class="funnel-header">
+          <div class="funnel-num" style="background: var(--peach); color: #9F1239;">5</div>
+          <div class="funnel-title">Retargeting (Paid Ads)</div>
+          <span class="funnel-arrow">▼</span>
+        </div>
+        <div class="funnel-body">Meta pixel retargeting for landing page visitors who didn't convert. Custom audience: people who watched 75%+ of video content. Lookalike audiences from existing registrant list. Ad creative: short testimonial clips, "What happened in the last workshop" behind-the-scenes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATIVE STRATEGY -->
+<section id="creative">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">08 — Creative Strategy</div>
+      <h2 class="section-title">Ad creative that converts</h2>
+    </div>
+    <div class="grid-3 fade-in fade-in-delay-1">
+      <div class="ad-card" style="background: var(--lavender);">
+        <div class="tag" style="background: rgba(139,92,246,0.15); color: #4C1D95;">Hook Ad</div>
+        <h3>"I watched 47 LinkedIn tutorials and still didn't post. Then I did this."</h3>
+        <p>Pattern interrupt for the stuck professional. Opens a loop the ad closes with the workshop CTA. Used for cold audiences.</p>
+      </div>
+      <div class="ad-card" style="background: var(--peach);">
+        <div class="tag" style="background: rgba(244,63,94,0.15); color: #9F1239;">Pain Ad</div>
+        <h3>"Your peers are getting noticed on LinkedIn. You're still waiting for the 'right time.'"</h3>
+        <p>Addresses the competitor-trigger. Lands hard on the emotional pain before pivoting to the solution. Mid-funnel warm audiences.</p>
+      </div>
+      <div class="ad-card" style="background: var(--mint);">
+        <div class="tag" style="background: rgba(16,185,129,0.15); color: #065F46;">Social Proof</div>
+        <h3>"In 2 hours, I went from 0 posts to published. Here's what happened inside the workshop."</h3>
+        <p>Attendee testimonial format. Screenshot of their post + reaction counts. For retargeting and warm audiences only.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 16px;">
+      <div class="ad-card fade-in fade-in-delay-2" style="background: var(--blue);">
+        <div class="tag" style="background: rgba(14,165,233,0.15); color: #0369A1;">Scarcity Ad</div>
+        <h3>"Only 20 seats. This Saturday. Build your first 2 LinkedIn posts — live."</h3>
+        <p>Used 48–72 hours before each workshop. Creates urgency without being manipulative. Only run when seats are actually limited.</p>
+      </div>
+      <div class="ad-card fade-in fade-in-delay-3" style="background: var(--yellow);">
+        <div class="tag" style="background: rgba(234,179,8,0.15); color: #92400E;">Value Ad</div>
+        <h3>"Free: 30 LinkedIn post ideas for working professionals. No fluff."</h3>
+        <p>Lead magnet ad for email capture at the top of funnel. Feeds the nurture sequence. Optimized for cost-per-lead, not conversions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT ECONOMICS -->
+<section id="economics" style="padding: 40px 0 80px;">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">09 — Unit Economics</div>
+      <h2 class="section-title">The numbers that matter</h2>
+    </div>
+    <div class="grid-4 fade-in fade-in-delay-1">
+      <div class="metric-card" style="background: var(--blue);">
+        <div class="metric-number" style="color: #0369A1;">₹12–18</div>
+        <div class="metric-label">Target CPC (LinkedIn)</div>
+      </div>
+      <div class="metric-card" style="background: var(--lavender);">
+        <div class="metric-number" style="color: #4C1D95;">8–12%</div>
+        <div class="metric-label">Landing Page Conv. Rate</div>
+      </div>
+      <div class="metric-card" style="background: var(--mint);">
+        <div class="metric-number" style="color: #065F46;">₹150–220</div>
+        <div class="metric-label">Target CAC</div>
+      </div>
+      <div class="metric-card" style="background: var(--peach);">
+        <div class="metric-number" style="color: #9F1239;">4–6x</div>
+        <div class="metric-label">Target ROAS</div>
+      </div>
+    </div>
+
+    <div class="accordion fade-in fade-in-delay-2" style="margin-top: 24px;">
+      <div class="accordion-item open">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>Pricing Strategy</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <strong>Early Bird:</strong> ₹499 (first 10 seats)<br>
+          <strong>Regular:</strong> ₹999<br>
+          <strong>Bundle:</strong> ₹1,499 (Workshop + 7-day WhatsApp Sprint + 30-day access to recording)<br><br>
+          The pricing ladder creates urgency at the bottom (early bird scarcity) and perceived value at the top (bundle). Most conversions should target the ₹999 tier.
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>Break-Even Analysis</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          At ₹5,000 ad spend per workshop cycle (2 weeks), break-even at ₹999 ticket price = 6 paid seats.<br>
+          Target: 15–20 paid seats per workshop = ₹14,985 – ₹19,980 gross per session.<br>
+          Net margin at 20 seats: ~68% after platform fees and tools.
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>LTV Potential</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          Each workshop attendee is a candidate for: Monthly cohort (₹2,499/mo), 1:1 coaching package (₹15,000+), offline intensive workshop (₹3,000–₹5,000), and community subscription (₹499/mo).<br><br>
+          Conservative LTV estimate for converted attendee: ₹3,500–₹8,000 over 3 months.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIMENTS -->
+<section id="experiments">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">10 — Experiments</div>
+      <h2 class="section-title">What we're testing</h2>
+    </div>
+    <div class="exp-grid fade-in fade-in-delay-1">
+      <div class="exp-row header">
+        <div class="exp-cell">Hypothesis</div>
+        <div class="exp-cell">Test</div>
+        <div class="exp-cell">Success Metric</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-cell">Outcome-focused headline converts better than feature-focused</div>
+        <div class="exp-cell">A/B test: "Learn LinkedIn" vs "Leave with 2 published posts"</div>
+        <div class="exp-cell">CVR increase ≥ 30%</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-cell">Free lead magnet lowers CAC vs paid cold traffic directly</div>
+        <div class="exp-cell">Compare CPL via lead magnet vs direct workshop ad to cold audience</div>
+        <div class="exp-cell">CPL ≤ ₹40, downstream CVR ≥ 8%</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-cell">Scarcity signals (limited seats) increase registration rate</div>
+        <div class="exp-cell">Add "Only 12 seats left" to landing page vs clean version</div>
+        <div class="exp-cell">CVR increase ≥ 15% on scarcity variant</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-cell">Video testimonials outperform text testimonials</div>
+        <div class="exp-cell">Replace text quotes with 30-second attendee clips on landing page</div>
+        <div class="exp-cell">Time-on-page + CVR change</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-cell">WhatsApp follow-up increases repeat purchase rate</div>
+        <div class="exp-cell">Add 7-day post-workshop WhatsApp sequence vs no follow-up</div>
+        <div class="exp-cell">Repeat purchase rate ≥ 25% within 60 days</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 30-DAY PLAN -->
+<section id="plan">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">11 — Execution Plan</div>
+      <h2 class="section-title">30 days to first results</h2>
+    </div>
+
+    <div class="week-block fade-in fade-in-delay-1" style="background: var(--blue); border-color: var(--blue-dark);">
+      <div class="week-label" style="color: #0369A1;">Week 1 — Foundation</div>
+      <div class="week-title">Build the machine</div>
+      <ul class="task-list">
+        <li><div class="task-dot" style="background: #0369A1;"></div>Rewrite landing page with outcome-first copy and new headline</li>
+        <li><div class="task-dot" style="background: #0369A1;"></div>Create lead magnet: "30 LinkedIn Post Ideas for Working Professionals"</li>
+        <li><div class="task-dot" style="background: #0369A1;"></div>Set up Meta pixel and conversion tracking on landing page</li>
+        <li><div class="task-dot" style="background: #0369A1;"></div>Build 3-email nurture sequence (pain → insight → pitch)</li>
+        <li><div class="task-dot" style="background: #0369A1;"></div>Redesign workshop structure from webinar to execution format</li>
+      </ul>
+    </div>
+
+    <div class="week-block fade-in fade-in-delay-2" style="background: var(--lavender); border-color: var(--lavender-dark);">
+      <div class="week-label" style="color: #4C1D95;">Week 2 — Launch</div>
+      <div class="week-title">Run the first workshop</div>
+      <ul class="task-list">
+        <li><div class="task-dot" style="background: #4C1D95;"></div>Launch lead magnet ad campaign (₹2,000 budget, Meta)</li>
+        <li><div class="task-dot" style="background: #4C1D95;"></div>Post 3 organic LinkedIn pieces seeding workshop registration</li>
+        <li><div class="task-dot" style="background: #4C1D95;"></div>Activate WhatsApp broadcast to existing warm contacts</li>
+        <li><div class="task-dot" style="background: #4C1D95;"></div>Run first execution workshop (target: 12–15 paid seats)</li>
+        <li><div class="task-dot" style="background: #4C1D95;"></div>Collect testimonials immediately post-session (video preferred)</li>
+      </ul>
+    </div>
+
+    <div class="week-block fade-in fade-in-delay-3" style="background: var(--mint); border-color: var(--mint-dark);">
+      <div class="week-label" style="color: #065F46;">Week 3 — Optimize</div>
+      <div class="week-title">Fix what the data reveals</div>
+      <ul class="task-list">
+        <li><div class="task-dot" style="background: #065F46;"></div>Analyze landing page heatmaps and drop-off points</li>
+        <li><div class="task-dot" style="background: #065F46;"></div>A/B test headline variant on landing page</li>
+        <li><div class="task-dot" style="background: #065F46;"></div>Launch retargeting campaign for landing page visitors</li>
+        <li><div class="task-dot" style="background: #065F46;"></div>Add video testimonials from Week 2 workshop to landing page</li>
+        <li><div class="task-dot" style="background: #065F46;"></div>Initiate WhatsApp 7-day sprint with Week 2 attendees</li>
+      </ul>
+    </div>
+
+    <div class="week-block fade-in fade-in-delay-1" style="background: var(--peach); border-color: var(--peach-dark);">
+      <div class="week-label" style="color: #9F1239;">Week 4 — Scale</div>
+      <div class="week-title">Double down on what works</div>
+      <ul class="task-list">
+        <li><div class="task-dot" style="background: #9F1239;"></div>Scale winning ad creative (2x budget on best performer)</li>
+        <li><div class="task-dot" style="background: #9F1239;"></div>Run second workshop (target: 18–20 paid seats)</li>
+        <li><div class="task-dot" style="background: #9F1239;"></div>Introduce bundle pricing tier (Workshop + Sprint + Recording)</li>
+        <li><div class="task-dot" style="background: #9F1239;"></div>Begin planning offline workshop for Month 2</li>
+        <li><div class="task-dot" style="background: #9F1239;"></div>Review full funnel metrics vs targets, document learnings</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OFFLINE -->
+<section id="offline" style="padding: 40px 0 80px;">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">12 — Offline Strategy</div>
+      <h2 class="section-title">Making in-person work</h2>
+    </div>
+    <div class="offline-grid fade-in fade-in-delay-1">
+      <div class="offline-problem">
+        <div class="offline-label">The Problem</div>
+        <ul class="offline-list">
+          <li><span>→</span> High NPS but attendees stumble upon it — no systematic discovery</li>
+          <li><span>→</span> No follow-up mechanism post-event to convert goodwill into revenue</li>
+          <li><span>→</span> Low seat utilization: 8–12 seats when venues support 25–30</li>
+          <li><span>→</span> No co-host or partnership structure to share acquisition costs</li>
+          <li><span>→</span> Event listing scattered across platforms (Meetup, Eventbrite, Instagram) with no unified funnel</li>
+        </ul>
+      </div>
+      <div class="offline-solution">
+        <div class="offline-label">The Solution</div>
+        <ul class="offline-list">
+          <li><span>✓</span> Partner with 2–3 coworking spaces as co-host venues (they promote, you deliver)</li>
+          <li><span>✓</span> Single landing page for offline events with email capture + WhatsApp CTA</li>
+          <li><span>✓</span> LinkedIn + Instagram ads for local targeting (5km radius around venue)</li>
+          <li><span>✓</span> Post-event WhatsApp group with 30-day content challenge</li>
+          <li><span>✓</span> Every offline attendee gets warm introduction to next online workshop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">13 — Success Metrics</div>
+      <h2 class="section-title">What good looks like</h2>
+    </div>
+
+    <div style="margin-bottom: 12px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);" class="fade-in">Online Targets — 30 Days</div>
+    <div class="grid-4 fade-in fade-in-delay-1">
+      <div class="metric-card" style="background: var(--blue);">
+        <div class="metric-number" style="color: #0369A1;">35+</div>
+        <div class="metric-label">Paid workshop seats</div>
+      </div>
+      <div class="metric-card" style="background: var(--lavender);">
+        <div class="metric-number" style="color: #4C1D95;">500+</div>
+        <div class="metric-label">Email list growth</div>
+      </div>
+      <div class="metric-card" style="background: var(--mint);">
+        <div class="metric-number" style="color: #065F46;">≤₹200</div>
+        <div class="metric-label">CAC target</div>
+      </div>
+      <div class="metric-card" style="background: var(--peach);">
+        <div class="metric-number" style="color: #9F1239;">25%+</div>
+        <div class="metric-label">Repeat purchase rate</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 28px; margin-bottom: 12px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);" class="fade-in">Offline Targets — 30 Days</div>
+    <div class="grid-4 fade-in fade-in-delay-2">
+      <div class="metric-card" style="background: var(--yellow);">
+        <div class="metric-number" style="color: #92400E;">2</div>
+        <div class="metric-label">Events hosted</div>
+      </div>
+      <div class="metric-card" style="background: var(--blue);">
+        <div class="metric-number" style="color: #0369A1;">20+</div>
+        <div class="metric-label">Attendees per event</div>
+      </div>
+      <div class="metric-card" style="background: var(--lavender);">
+        <div class="metric-number" style="color: #4C1D95;">2+</div>
+        <div class="metric-label">Venue partnerships</div>
+      </div>
+      <div class="metric-card" style="background: var(--mint);">
+        <div class="metric-number" style="color: #065F46;">4.7+</div>
+        <div class="metric-label">Avg NPS score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+  <div class="container fade-in" style="max-width: 700px;">
+    <h2 class="final-title">
+      We are not fixing ads.<br>
+      We are fixing the reason users<br>
+      <em>don't convert.</em>
+    </h2>
+    <p class="final-sub">The strategy is clear. The execution starts now.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Creator Chart Growth Strategy</span>
+  <span>Built for execution, not just inspiration.</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Toggle webinar/workshop
+  function togglePanel(which) {
+    const webinarBtn = document.querySelectorAll('.toggle-btn')[0];
+    const workshopBtn = document.querySelectorAll('.toggle-btn')[1];
+    const webinarPanel = document.getElementById('panel-webinar');
+    const workshopPanel = document.getElementById('panel-workshop');
+    if (which === 'webinar') {
+      webinarBtn.classList.add('active'); workshopBtn.classList.remove('active');
+      webinarPanel.classList.add('active'); workshopPanel.classList.remove('active');
+    } else {
+      workshopBtn.classList.add('active'); webinarBtn.classList.remove('active');
+      workshopPanel.classList.add('active'); webinarPanel.classList.remove('active');
+    }
+  }
+
+  // Toggle funnel steps
+  function toggleFunnel(el) {
+    el.classList.toggle('open');
+  }
+
+  // Toggle accordion
+  function toggleAccordion(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
